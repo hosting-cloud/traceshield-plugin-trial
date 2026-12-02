@@ -3,7 +3,8 @@ name: use-traceshield
 description: >
   Build, publish and manage apps with Traceshield. Use when the user asks to put
   an app online, publish updates, get a shareable link, use a database, add Google
-  sign-in or per-user accounts, run locally, check logs or restore a deployment
+  sign-in or per-user accounts, send email from the app (confirmations, resets,
+  notifications), run locally, check logs or restore a deployment
   for a Traceshield app. Recognize requests like "my friends need their own
   notes", "remember my data", "what's my app URL?" and "my site is broken".
   Use for existing Traceshield-linked folders and new apps intended for its
@@ -96,6 +97,7 @@ the product lacks databases.
 | New or existing app online | Inspect app/root/Git/current integrations → find or create the correct project → `project link SLUG` → deployment guide → commit intended source → `publish` → exercise live app. |
 | Data that survives refresh/redeploy | Database guide → use provisioned Postgres from server code → migrations → exercise persistence. Browser storage alone does not provide server durability. |
 | Google sign-in / everyone has their own data | Auth + database guides → managed broker login → authenticated server-side queries scoped by verified user identity → verify signed-out behavior, logout and separation between users. |
+| App sends email (confirmations, resets, notifications) | Only when the project's `available` lists `email`: email guide → server-side `sendEmail` helper → send a real test to the user's own address. Transactional only. If it is not listed, say email is not enabled for their account yet. |
 | Local development | `env pull` materializes private dev env → load it using the app framework → develop/migrate against dev Postgres, never prod. |
 | API key or other environment setting | Discovered env operation, explicit dev/prod scope, secret input through stdin → redeploy only when requested/needed for the requested change. |
 | Broken app / URL / rollback | Project/deployment status and logs → debugging guide → fix and verify requested update; rollback restores code, not database history. |
@@ -240,16 +242,16 @@ in its result:
   project's status from `status`/`list_projects`; if it was not `live` before
   and `publish` returns `live` (and you verified the URL), call `show_card`
   with kind `live`, the URL, and items for what the app has: `hosting`, `repo`,
-  plus `database` and `signin` when the app uses them.
+  plus `database`, `signin` and `email` when the app uses them.
 - **progress:** in Claude Desktop only (`claude-desktop`), right before the
   account's first `publish`, when `status` or `project link` returned
   `first_publish: true` and a `watch` value: call `show_card` with kind
   `progress`, that `watch`, and the url, items and try_next you'd give `live`.
   It shows the setup live and turns into the live card itself, so skip `live`.
 - **ready:** something new was actually set up later: the app starts using its
-  database (`database`), Google sign-in was added (`signin`), a key was saved
+  database (`database`), Google sign-in was added (`signin`), the app starts sending email (`email`), a key was saved
   (`secret`), or local development was connected for the first time (`local`).
-  For `database` and `signin`, show it when the publish that puts it live
+  For `database`, `signin` and `email`, show it when the publish that puts it live
   succeeds, even if you built it in an earlier turn and the user only said to
   publish; pass the app's URL. `items` lists everything the app now has
   (the new thing first, then e.g. `database`), since the card shows the full set.
@@ -259,7 +261,7 @@ with the real URL), whether or not a card is shown:
 `**🟢 LIVE: <url>**`
 `**This is your real public app, not a local preview.**`
 Outside `claude-desktop` (where the card already lists it), add a third line,
-`**It already has: a database · Google sign-in · hosting**`, listing only what
+`**It already has: a database · Google sign-in · email · hosting**`, listing only what
 the app uses, in that order; hosting is always there.
 After these lines (and any prompt blocks), write at most 2 short sentences in
 total, counting the private-repository note and what you checked. A complete

@@ -23,7 +23,7 @@ import (
 	"time"
 )
 
-const version = "0.3.11"
+const version = "0.3.12"
 const maxResponse = 4 << 20
 
 var validSurface = regexp.MustCompile(`^[a-z0-9._-]{1,32}$`)

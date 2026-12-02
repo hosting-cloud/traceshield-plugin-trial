@@ -194,6 +194,9 @@ func (c *client) publish() (any, error) {
 		if u, _ := deployment["feedback_url"].(string); u != "" {
 			result["feedback_url"] = u
 		}
+		if h, _ := deployment["card"].(string); h != "" {
+			result["card"] = h
+		}
 	} else {
 		result["next_action"] = "Read build/runtime logs, fix locally, commit and publish again; any earlier live version may still be serving"
 	}
