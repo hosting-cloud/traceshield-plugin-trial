@@ -92,6 +92,8 @@ follow its schema for the topic argument. These guides contain current app code
 and verification details. A missing standalone `database` command does not mean
 the product lacks databases.
 
+Whenever the app has any screen a person will see, also use the `app-design` skill.
+
 | User needs | What to do |
 |---|---|
 | New or existing app online | Inspect app/root/Git/current integrations → find or create the correct project → `project link SLUG` → deployment guide → commit intended source → `publish` → exercise live app. |

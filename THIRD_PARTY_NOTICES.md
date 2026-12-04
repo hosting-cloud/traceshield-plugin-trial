@@ -52,3 +52,6 @@ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
 THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+## Impeccable (design rules)
+Several "looks to avoid" and "finish" rules in `skills/app-design` are adapted from Impeccable by Paul Bakaus, https://github.com/pbakaus/impeccable, licensed under Apache-2.0. Rules were reworded and condensed; no code or scripts are included.
