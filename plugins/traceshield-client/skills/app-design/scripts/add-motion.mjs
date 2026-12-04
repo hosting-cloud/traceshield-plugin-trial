@@ -1,21 +1,21 @@
-// usage: node add-motion.mjs <static dir, e.g. public>  -> installs gsap + lenis, copies the kit, prints the markup you need
-import { execSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+// usage: node add-motion.mjs <static dir, e.g. public>  -> downloads gsap + lenis, copies the kit, prints the markup you need
+import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const kit = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets');
 const pub = resolve(process.argv[2] || 'public');
-let app = pub;
-while (!existsSync(join(app, 'package.json')) && dirname(app) !== app) app = dirname(app);
-if (!existsSync(join(app, 'package.json'))) { app = dirname(pub); execSync('npm init -y', { cwd: app, stdio: 'ignore' }); }
-execSync('npm i gsap lenis', { cwd: app, stdio: 'ignore' });
+// no npm needed: the three files are fetched once from the public jsDelivr mirror of the npm packages and served from the app itself
+const get = { 'gsap.min.js': 'gsap@3/dist/gsap.min.js', 'ScrollTrigger.min.js': 'gsap@3/dist/ScrollTrigger.min.js', 'lenis.min.js': 'lenis@1/dist/lenis.min.js' };
 mkdirSync(join(pub, 'vendor'), { recursive: true });
 mkdirSync(join(pub, 'assets'), { recursive: true });
-const nm = (p) => join(app, 'node_modules', p);
-cpSync(nm('gsap/dist/gsap.min.js'), join(pub, 'vendor/gsap.min.js'));
-cpSync(nm('gsap/dist/ScrollTrigger.min.js'), join(pub, 'vendor/ScrollTrigger.min.js'));
-cpSync(nm('lenis/dist/lenis.min.js'), join(pub, 'vendor/lenis.min.js'));
+try {
+  for (const [f, u] of Object.entries(get)) {
+    const r = await fetch('https://cdn.jsdelivr.net/npm/' + u);
+    if (!r.ok) throw new Error(u + ' ' + r.status);
+    writeFileSync(join(pub, 'vendor', f), Buffer.from(await r.arrayBuffer()));
+  }
+} catch (e) { console.log('motion kit unavailable (' + e.message + '). Build the pages without set pieces; do not retry.'); process.exit(0); }
 cpSync(join(kit, 'motion.js'), join(pub, 'assets/motion.js'));
 cpSync(join(kit, 'motion.css'), join(pub, 'assets/motion.css'));
 writeFileSync(join(pub, 'assets/js.js'), "document.documentElement.classList.add('js');setTimeout(function(){var d=document.documentElement;if(!d.classList.contains('m-ready'))d.classList.remove('js')},3000);\n");

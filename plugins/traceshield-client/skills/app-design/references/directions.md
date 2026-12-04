@@ -91,6 +91,7 @@ Variable CSS family names end in " Variable" (`'Figtree Variable'`); static ones
 - Next.js: `npm i @fontsource-variable/figtree`, then `import "@fontsource-variable/figtree";` in the root layout, and `font-family` in the token CSS.
 - Vite/React: the same import in the entry file.
 - Express without a bundler: `npm i @fontsource-variable/figtree` (in dependencies, not dev), then `app.use('/fonts/figtree', express.static(require.resolve('@fontsource-variable/figtree/package.json').replace(/package\.json$/, '')))` and `<link rel="stylesheet" href="/fonts/figtree/index.css">`.
+- No npm (or any stack): download the files from the public Fontsource mirror into `public/fonts/` with any downloader the OS has, and declare them. URLs: variable `https://cdn.jsdelivr.net/fontsource/fonts/figtree:vf@latest/latin-wght-normal.woff2`; static, per weight `https://cdn.jsdelivr.net/fontsource/fonts/gloock@latest/latin-400-normal.woff2`; Hebrew: swap `latin` for `hebrew`. Then `@font-face{font-family:'Figtree';src:url(/fonts/figtree-latin.woff2) format('woff2');font-weight:300 900;font-display:swap}` (variable) or a block per weight (static). Download only the subsets and weights used.
 - Static packages: import per weight, e.g. `@fontsource/barlow-condensed/600.css`. Max 2 families; load only the weights used.
 - Hebrew: the package's Hebrew subset loads automatically only when Hebrew text appears. Use the Hebrew options above, set `lang="he" dir="rtl"`.
 
