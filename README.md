@@ -36,7 +36,7 @@ Your existing Git remotes and settings are left as they are.
 - Apps and their databases run on Hetzner servers in the EU. Each app's code is also kept in a private GitHub repository.
 - Databases are backed up nightly.
 - To export or delete your data, email support@traceshield.app.
-- More: [traceshield.app/privacy](https://traceshield.app/privacy).
+- More: [portal.traceshield.app/privacy](https://portal.traceshield.app/privacy).
 
 ## Uninstall
 

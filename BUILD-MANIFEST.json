@@ -12,7 +12,7 @@
   ],
   "files": {
     ".claude-plugin/marketplace.json": "d079e697aa6a90dfb15344591c41f3b62a37c6c06761406d7540e50721d275de",
-    "README.md": "f128d003bec1590e3723348c62edf2de445890f2a3823ba4e0a37026fe5d28e5",
+    "README.md": "bbcb1686c0c4660c7315c1fc97277b2b350840242d8b5aa4672ef4a460e4b30a",
     "THIRD_PARTY_NOTICES.md": "80ed5469d0dfbbca0c503d3625c6b15564a5a6a75270f238f70ab764a791f10d",
     "client/git.go": "d02af753e7ea058ca74bcb68d90e76f3ebff0f47f9d27a651f7a1ca23046ccea",
     "client/go.mod": "67552f907fcbcbc55923f7ff2e92b6b97eb20a4bc86849233bf767ff4899ec6a",
