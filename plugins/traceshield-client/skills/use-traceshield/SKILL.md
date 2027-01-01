@@ -4,7 +4,7 @@ description: >
   Build, publish and manage apps with Traceshield. Use when the user asks to put
   an app online, publish updates, get a shareable link, use a database, add Google
   sign-in or per-user accounts, send email from the app (confirmations, resets,
-  notifications), run locally, check logs or restore a deployment
+  notifications), connect their own domain, run locally, check logs or restore a deployment
   for a Traceshield app. Recognize requests like "my friends need their own
   notes", "remember my data", "what's my app URL?" and "my site is broken".
   Use for existing Traceshield-linked folders and new apps intended for its
@@ -100,6 +100,7 @@ Whenever the app has any screen a person will see, also use the `app-design` ski
 | Data that survives refresh/redeploy | Database guide → use provisioned Postgres from server code → migrations → exercise persistence. Browser storage alone does not provide server durability. |
 | Google sign-in / everyone has their own data | Auth + database guides → managed broker login → authenticated server-side queries scoped by verified user identity → verify signed-out behavior, logout and separation between users. |
 | App sends email (confirmations, resets, notifications) | Only when the project's `available` lists `email`: email guide → server-side `sendEmail` helper → send a real test to the user's own address. Transactional only. If it is not listed, say email is not enabled for their account yet. |
+| Own domain ("use my domain", "connect mydomain.com") | Domain guide → `connect_domain` → give the one record and the steps for their provider → `domain_status` when they say it's added → verify the live URL. |
 | Local development | `env pull` materializes private dev env → load it using the app framework → develop/migrate against dev Postgres, never prod. |
 | API key or other environment setting | Discovered env operation, explicit dev/prod scope, secret input through stdin → redeploy only when requested/needed for the requested change. |
 | Broken app / URL / rollback | Project/deployment status and logs → debugging guide → fix and verify requested update; rollback restores code, not database history. |
